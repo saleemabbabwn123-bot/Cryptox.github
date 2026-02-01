@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team View - Matrix</title>
+     <link rel="stylesheet" href="teamview.css">
+    <script src="teamview.js" defer></script>
+</head>
+<body>
+    <!-- Realistic Galaxy Background with Colorful Stars -->
+    <div class="galaxy-bg">
+        <div class="galaxy-core"></div>
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="nebula-1"></div>
+        <div class="nebula-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-infinity"></i></div>
+            <div class="logo-text">MATRIX</div>
+        </div>
+        <a href="dashboard.html" class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </nav>
+
+    <!-- Team View Content -->
+    <div class="team-container">
+        <div class="team-header">
+            <h1 class="team-title">Team Structure</h1>
+            <div class="team-stats">
+                <div class="stat-item">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Direct Referrals</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">37</div>
+                    <div class="stat-label">Indirect Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">₹85,000</div>
+                    <div class="stat-label">Total Investment</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-controls">
+            <input type="text" class="search-box" placeholder="Search by name or ID..." id="searchInput">
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All Members</button>
+                <button class="filter-btn" data-filter="active">Active Only</button>
+                <button class="filter-btn" data-filter="direct">Direct Only</button>
+            </div>
+        </div>
+
+        <div class="team-tree">
+            <div class="tree-container" id="treeContainer">
+                <!-- Level 0 - Current User -->
+                <div class="tree-level" data-level="0">
+                    <div class="level-label">You (Level 0)</div>
+                    <div class="member-card active" data-id="user-1" data-level="0" data-userid="354821" data-investment="50000" data-plan="Premium" data-joining="2024-01-15" data-team="42" data-earnings="25000" data-lastpayout="2024-03-15">
+                        <img src="https://i.pravatar.cc/150?img=32" alt="Your Avatar" class="member-avatar">
+                        <div class="member-name">Annette Sharma</div>
+                        <div class="member-id">ID: 354821</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                </div>
+
+                <!-- Level 1 - Direct Referrals -->
+                <div class="tree-level" data-level="1">
+                    <div class="level-label">Direct (Level 1)</div>
+                    <div class="member-card" data-id="member-1" data-level="1" data-parent="user-1" data-userid="582347" data-investment="15000" data-plan="Gold" data-joining="2024-02-10" data-team="8" data-earnings="5250" data-lastpayout="2024-03-10">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Michael Kumar</div>
+                        <div class="member-id">ID: 582347</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-2" data-level="1" data-parent="user-1" data-userid="691234" data-investment="12000" data-plan="Silver" data-joining="2024-02-15" data-team="12" data-earnings="3000" data-lastpayout="2024-03-15">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Sarah Patel</div>
+                        <div class="member-id">ID: 691234</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-3" data-level="1" data-parent="user-1" data-userid="475612" data-investment="5000" data-plan="Basic" data-joining="2024-02-20" data-team="0" data-earnings="750" data-lastpayout="2024-02-20">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">Robert Singh</div>
+                        <div class="member-id">ID: 475612</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                    <div class="member-card" data-id="member-4" data-level="1" data-parent="user-1" data-userid="723891" data-investment="20000" data-plan="Premium" data-joining="2024-02-05" data-team="15" data-earnings="10000" data-lastpayout="2024-03-05">
+                        <img src="https://i.pravatar.cc/150?img=28" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Jennifer Verma</div>
+                        <div class="member-id">ID: 723891</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-5" data-level="1" data-parent="user-1" data-userid="834567" data-investment="8000" data-plan="Basic" data-joining="2024-02-25" data-team="2" data-earnings="1200" data-lastpayout="2024-02-25">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">David Gupta</div>
+                        <div class="member-id">ID: 834567</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                </div>
+
+                <!-- Level 2 - Indirect Referrals -->
+                <div class="tree-level" data-level="2">
+                    <div class="level-label">Indirect (Level 2)</div>
+                    <div class="member-card" data-id="member-6" data-level="2" data-parent="member-1" data-userid="912345" data-investment="8000" data-plan="Silver" data-joining="2024-03-01" data-team="3" data-earnings="2000" data-lastpayout="2024-03-01">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Emily Reddy</div>
+                        <div class="member-id">ID: 912345</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-7" data-level="2" data-parent="member-1" data-userid="123789" data-investment="3000" data-plan="Basic" data-joining="2024-03-05" data-team="0" data-earnings="450" data-lastpayout="2024-03-05">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">James Nair</div>
+                        <div class="member-id">ID: 123789</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                    <div class="member-card" data-id="member-8" data-level="2" data-parent="member-2" data-userid="456123" data-investment="10000" data-plan="Gold" data-joining="2024-03-10" data-team="7" data-earnings="3500" data-lastpayout="2024-03-10">
+                        <img src="https://i.pravatar.cc/150?img=17" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Lisa Choudhary</div>
+                        <div class="member-id">ID: 456123</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-9" data-level="2" data-parent="member-2" data-userid="789456" data-investment="15000" data-plan="Premium" data-joining="2024-03-12" data-team="10" data-earnings="7500" data-lastpayout="2024-03-12">
+                        <img src="https://i.pravatar.cc/150?img=45" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Thomas Iyer</div>
+                        <div class="member-id">ID: 789456</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-10" data-level="2" data-parent="member-4" data-userid="234567" data-investment="12000" data-plan="Gold" data-joining="2024-03-15" data-team="5" data-earnings="4200" data-lastpayout="2024-03-15">
+                        <img src="https://i.pravatar.cc/150?img=39" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Jessica Rao</div>
+                        <div class="member-id">ID: 234567</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-11" data-level="2" data-parent="member-4" data-userid="345678" data-investment="5000" data-plan="Basic" data-joining="2024-03-18" data-team="0" data-earnings="750" data-lastpayout="2024-03-18">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">Daniel Mehta</div>
+                        <div class="member-id">ID: 345678</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                </div>
+
+                <!-- Level 3 - More Indirect Referrals -->
+                <div class="tree-level" data-level="3">
+                    <div class="level-label">Indirect (Level 3+)</div>
+                    <div class="member-card" data-id="member-12" data-level="3" data-parent="member-6" data-userid="567890" data-investment="6000" data-plan="Silver" data-joining="2024-03-20" data-team="2" data-earnings="1500" data-lastpayout="2024-03-20">
+                        <img src="https://i.pravatar.cc/150?img=23" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Amanda Joshi</div>
+                        <div class="member-id">ID: 567890</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-13" data-level="3" data-parent="member-6" data-userid="678901" data-investment="10000" data-plan="Gold" data-joining="2024-03-22" data-team="4" data-earnings="3500" data-lastpayout="2024-03-22">
+                        <img src="https://i.pravatar.cc/150?img=50" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">William Malhotra</div>
+                        <div class="member-id">ID: 678901</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-14" data-level="3" data-parent="member-8" data-userid="890123" data-investment="4000" data-plan="Basic" data-joining="2024-03-25" data-team="0" data-earnings="600" data-lastpayout="2024-03-25">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">Matthew Kapoor</div>
+                        <div class="member-id">ID: 890123</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                    <div class="member-card" data-id="member-15" data-level="3" data-parent="member-9" data-userid="901234" data-investment="18000" data-plan="Premium" data-joining="2024-03-28" data-team="6" data-earnings="9000" data-lastpayout="2024-03-28">
+                        <img src="https://i.pravatar.cc/150?img=33" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Sophia Agarwal</div>
+                        <div class="member-id">ID: 901234</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-16" data-level="3" data-parent="member-10" data-userid="012345" data-investment="3000" data-plan="Basic" data-joining="2024-03-30" data-team="0" data-earnings="450" data-lastpayout="2024-03-30">
+                        <div class="default-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-name">Christopher Saxena</div>
+                        <div class="member-id">ID: 012345</div>
+                        <div class="member-status status-inactive">Inactive</div>
+                    </div>
+                    <div class="member-card" data-id="member-17" data-level="3" data-parent="member-10" data-userid="135790" data-investment="9000" data-plan="Silver" data-joining="2024-04-01" data-team="1" data-earnings="2250" data-lastpayout="2024-04-01">
+                        <img src="https://i.pravatar.cc/150?img=19" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Ashley Biswas</div>
+                        <div class="member-id">ID: 135790</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                    <div class="member-card" data-id="member-18" data-level="3" data-parent="member-10" data-userid="246801" data-investment="11000" data-plan="Gold" data-joining="2024-04-03" data-team="3" data-earnings="3850" data-lastpayout="2024-04-03">
+                        <img src="https://i.pravatar.cc/150?img=42" alt="Member Avatar" class="member-avatar">
+                        <div class="member-name">Kevin Das</div>
+                        <div class="member-id">ID: 246801</div>
+                        <div class="member-status status-active">Active</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="performance-chart">
+            <h3 class="chart-title">Team Investment Performance</h3>
+            <div class="chart-bars">
+                <div class="chart-bar" style="height: 80%;">
+                    <div class="chart-label">₹50K</div>
+                </div>
+                <div class="chart-bar" style="height: 65%;">
+                    <div class="chart-label">₹15K</div>
+                </div>
+                <div class="chart-bar" style="height: 90%;">
+                    <div class="chart-label">₹20K</div>
+                </div>
+                <div class="chart-bar" style="height: 75%;">
+                    <div class="chart-label">₹12K</div>
+                </div>
+                <div class="chart-bar" style="height: 85%;">
+                    <div class="chart-label">₹18K</div>
+                </div>
+                <div class="chart-bar" style="height: 70%;">
+                    <div class="chart-label">₹11K</div>
+                </div>
+                <div class="chart-bar" style="height: 95%;">
+                    <div class="chart-label">₹8K</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Popup for Member Details -->
+    <div class="member-popup" id="memberPopup"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

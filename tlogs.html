@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Log - Matrix</title>
+          <link rel="stylesheet" href="tlogs.css">
+    <script src="tlogs.js" defer></script>
+</head>
+<body>
+    <!-- Realistic Galaxy Background with Colorful Stars -->
+    <div class="galaxy-bg">
+        <div class="galaxy-core"></div>
+        <div class="stars-container" id="starsContainer"></div>
+        <div class="nebula-1"></div>
+        <div class="nebula-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Company Logo" class="logo-image">
+            <div class="logo-text">TRANSACTION LOG</div>
+        </div>
+        <button class="back-btn" id="backBtn">
+             <!-- Fixed Return to Dashboard Button -->
+    <a href="dashboard.html" class="return-to-dashboard">
+        <i class="fas fa-arrow-left"></i>
+        Return to Dashboard
+            <!-- <i class="fas fa-arrow-left"></i> Return to Dashboard
+        </button> -->
+    </nav>
+
+    <!-- Transaction Log Content -->
+    <div class="transactions-container">
+        <div class="page-header">
+            <h1 class="page-title">Transaction History</h1>
+            <p class="page-subtitle">Complete details of all your transactions</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card income">
+                <div class="card-title">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>Total Income</span>
+                </div>
+                <div class="card-amount">$15,327.80</div>
+                <div class="card-change positive">+$1,850.60 from last month</div>
+            </div>
+            
+            <div class="summary-card expense">
+                <div class="card-title">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Total Expenses</span>
+                </div>
+                <div class="card-amount">$4,210.25</div>
+                <div class="card-change negative">+$620.50 from last month</div>
+            </div>
+            
+            <div class="summary-card balance">
+                <div class="card-title">
+                    <i class="fas fa-wallet"></i>
+                    <span>Current Balance</span>
+                </div>
+                <div class="card-amount">$11,117.55</div>
+                <div class="card-change positive">+$1,230.10 from last month</div>
+            </div>
+            
+            <div class="summary-card other">
+                <div class="card-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Total Transactions</span>
+                </div>
+                <div class="card-amount">187</div>
+                <div class="card-change">in 30 days</div>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-section">
+            <div class="controls-row">
+                <div class="control-group">
+                    <label class="control-label">Date Range:</label>
+                    <div class="date-range-selector">
+                        <input type="date" class="date-input" id="startDate">
+                        <span>to</span>
+                        <input type="date" class="date-input" id="endDate">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Transaction Type:</label>
+                    <div class="type-selector">
+                        <button class="type-btn active" data-type="all">All</button>
+                        <button class="type-btn" data-type="deposit">Deposit</button>
+                        <button class="type-btn" data-type="withdrawal">Withdrawal</button>
+                        <button class="type-btn" data-type="referral">Referral Commission</button>
+                        <button class="type-btn" data-type="coupon">Coupon</button>
+                        <button class="type-btn" data-type="profit">Daily Profit</button>
+                        <button class="type-btn" data-type="redemption">Redemption</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls-row">
+                <div class="control-group">
+                    <label class="control-label">Search:</label>
+                    <input type="text" class="search-box" placeholder="Search by Transaction ID or Description..." id="searchInput">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Actions:</label>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="applyFilters">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <button class="btn" id="resetFilters">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button class="btn" id="exportBtn">
+                            <i class="fas fa-download"></i> Download CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="transactions-table-container">
+            <div class="table-header">
+                <div class="table-title">Transactions List</div>
+                <div class="total-count" id="totalCount">Total: 187 Transactions</div>
+            </div>
+            
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsBody">
+                    <!-- Transactions will be populated by JavaScript -->
+                </tbody>
+            </table>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="transaction-details-modal">
+            <div class="modal-header">
+                <div class="modal-title">Transaction Details</div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="details-grid" id="modalDetails">
+                    <!-- Details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

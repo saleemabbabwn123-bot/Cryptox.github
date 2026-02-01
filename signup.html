@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoX | Sign Up</title>
+    <link rel="stylesheet" href="signup.css">
+    <script src="signup.js" defer></script>
+</head>
+<body>
+    <div id="bgAnimation"></div>
+
+    <!-- Gallery Modal -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="gallery-modal-content">
+            <div class="gallery-modal-header">
+                <h2 class="gallery-modal-title">Choose Profile Picture</h2>
+                <button class="close-gallery" id="closeGalleryBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="gallery-options">
+                <div class="gallery-option" id="chooseFromGallery">
+                    <div class="gallery-option-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="gallery-option-text">Chose Avater </div>
+                    <div class="gallery-option-subtext">Select from pre-defined images</div>
+                </div>
+                
+                <div class="gallery-option" id="uploadYourOwn">
+                    <div class="gallery-option-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="gallery-option-text">Upload Your Own</div>
+                    <div class="gallery-option-subtext">Upload your personal photo</div>
+                </div>
+            </div>
+            
+            <!-- Gallery Images -->
+            <div class="gallery-images" id="galleryImages">
+                <!-- Gallery images will be loaded here dynamically -->
+            </div>
+            
+            <button class="select-gallery-image-btn" id="selectGalleryImageBtn">
+                <i class="fas fa-check"></i> Select Image
+            </button>
+            
+            <!-- File Upload Section -->
+            <div class="file-upload-section" id="fileUploadSection">
+                <div class="file-upload-btn" onclick="document.getElementById('profilePic').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    Click to Upload Photo
+                </div>
+                <input type="file" id="profilePic" accept="image/*" style="display: none;">
+                <div class="upload-subtext" style="text-align: center; margin-top: 10px; color: rgba(255,255,255,0.6);">
+                    Supported formats: JPG, PNG, GIF (Max 5MB)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Securing your account...</div>
+    </div>
+
+    <div class="card" id="signupCard">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">CryptoX</span>
+        </div>
+        
+        <h1 class="form-title">Join CryptoX</h1>
+        
+        <form id="signupForm">
+            <div class="name-group">
+                <div class="input-group">
+                    <input type="text" id="firstName" placeholder="First name" required>
+                    <div class="error-message" id="firstNameError">First name is required (min 2 characters)</div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="lastName" placeholder="Last name" required>
+                    <div class="error-message" id="lastNameError">Last name is required (min 2 characters)</div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Create username" required>
+                <div class="error-message" id="usernameError">Username must be at least 3 characters</div>
+            </div>
+            
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Your email address" required>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+            
+            <!-- Gender Selection -->
+            <div class="input-group">
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="genderError">Please select your gender</div>
+            </div>
+          
+            <!-- Complete Countries List -->
+            <div class="input-group">
+                <select id="country" required>
+                    <option value="">Select your country</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="India">India</option>
+                    <option value="USA">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UAE">United Arab Emirates</option>
+                    <option value="Saudi Arabia">Saudi Arabia</option>
+                    <!-- More countries can be added as needed -->
+                </select>
+                <div class="error-message" id="countryError">Please select your country</div>
+            </div>
+            
+            <div class="input-group">
+                <input type="tel" id="phone" placeholder="Phone number (10-15 digits)" required>
+                <div class="error-message" id="phoneError">Enter valid phone number (10-15 digits)</div>
+            </div>
+
+            <!-- Profile Upload Section with Gallery Option -->
+            <div class="profile-upload-section">
+                <div class="profile-upload" id="openGalleryBtn">
+                    <div class="profile-preview-container">
+                        <img id="profilePreview">
+                        <i class="fas fa-camera upload-icon"></i>
+                    </div>
+                    <div class="upload-text">Choose Profile Picture</div>
+                    <div class="upload-subtext">Click to select from gallery or upload your own</div>
+                </div>
+                <div class="error-message" id="profilePicError" style="text-align:center;">Please select a profile picture</div>
+            </div>
+            
+            <!-- Password -->
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Create password" required>
+                <div class="password-strength">
+                    <span class="weak"></span>
+                    <span class="medium"></span>
+                    <span class="strong"></span>
+                </div>
+                <div class="error-message" id="passwordError">
+                    Password must contain: 8+ chars, 1 uppercase, 1 number, 1 special character
+                </div>
+            </div>
+            
+            <p class="password-hint">
+                Password must contain at least 8 characters including:<br>
+                • One uppercase letter (A-Z)<br>
+                • One number (0-9)<br>
+                • One special character (!@#$%^&*)<br>
+                • One lowercase letter (a-z)
+            </p>
+            
+            <!-- Confirm Password -->
+            <div class="input-group">
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+            </div>
+            
+            <!-- Terms Checkbox -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="rememberMe" required>
+                <label for="rememberMe">I accept the Terms and Conditions & Privacy Policy</label>
+                <div class="error-message" id="termsError">You must accept the terms and conditions</div>
+            </div>
+            
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-primary" id="signupBtn">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+            
+            <button type="button" class="btn btn-google" id="googleSignupBtn">
+                <span class="google-icon">
+                    <i class="fab fa-google"></i>
+                </span>
+                Continue with Google
+            </button>
+        </form>
+        
+        <!-- Already have account Link -->
+        <div class="login-link">
+            Already have an account? <a href="login.html" id="loginLink">Sign In Now</a>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

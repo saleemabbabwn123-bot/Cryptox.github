@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duration Meter</title>
+     <link rel="stylesheet" href="packagestatus.css">
+    <script src="packagestatus.js" defer></script>
+</head>
+<body>
+    <canvas id="starfield"></canvas>
+    
+    <div class="container">
+        <a href="dashboard.html" class="dashboard-btn">
+            <i class="fas fa-arrow-left"></i>
+            DASHBOARD
+        </a>
+        
+        <div class="header">
+            <div class="logo-area">
+                <div class="logo-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+            </div>
+            
+            <h1>PACKAGE PROGRESS</h1>
+            <p class="subtitle">Track your active package duration and completion status</p>
+        </div>
+        
+        <div class="meter-card">
+            <div class="package-info">
+                <div class="package-title">
+                    <span class="package-icon">👑</span>
+                    <span>PREMIUM PACKAGE</span>
+                </div>
+                <div class="package-duration">
+                    <i class="fas fa-clock"></i> 15 DAYS TOTAL
+                </div>
+            </div>
+            
+            <div class="meter-display">
+                <svg class="meter-svg" viewBox="0 0 250 250">
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#f4d03f" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="meter-bg" cx="125" cy="125" r="110"></circle>
+                    <circle class="meter-progress" cx="125" cy="125" r="110"></circle>
+                </svg>
+                <div class="meter-inner">
+                    <div class="meter-value" id="meterValue">65%</div>
+                    <div class="meter-label">COMPLETED</div>
+                </div>
+            </div>
+            
+            <div class="meter-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="completedValue">65%</div>
+                    <div class="stat-label">COMPLETED</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="remainingValue">35%</div>
+                    <div class="stat-label">REMAINING</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">9 DAYS</div>
+                    <div class="stat-label">ELAPSED</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6 DAYS</div>
+                    <div class="stat-label">LEFT</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <a href="#" class="social-link">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Duration Meter Pro | All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

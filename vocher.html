@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voucher Management System</title>
+     <link rel="stylesheet" href="vocher.css">
+    <script src="vocher.js" defer></script>
+</head>
+<body>
+    <!-- Bubble Animation Background -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- Return to Dashboard Button -->
+    <a href="dashboard.html" class="return-to-dashboard">
+        <i class="fas fa-arrow-left"></i>
+        Return to Dashboard
+    </a>
+
+    <!-- UNIQUE 2-SECOND LOADING OVERLAY -->
+    <div class="unique-loading-overlay" id="uniqueLoadingOverlay">
+        <div class="unique-loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <div class="unique-loading-text" id="uniqueLoadingText">Processing...</div>
+    </div>
+
+    <!-- PREMIUM MODERN NOTIFICATION -->
+    <div class="premium-notification" id="premiumNotification">
+        <i class="fas fa-check-circle premium-notification-icon"></i>
+        <div class="premium-notification-title" id="notificationTitle">Success</div>
+        <div class="notification-divider"></div>
+        <div class="premium-notification-message" id="notificationMessage">Operation completed successfully</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Voucher Management System</h1>
+            <p class="page-subtitle">Create, redeem, and manage your investment vouchers</p>
+        </header>
+
+        <!-- Two Column Layout -->
+        <div class="voucher-container">
+            <!-- Create Voucher Card -->
+            <div class="voucher-card">
+                <div class="corner-bottom"></div>
+                <h2 class="card-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Create New Voucher
+                </h2>
+
+                <div class="amount-selector">
+                    <label class="amount-label">Select Voucher Amount</label>
+                    
+                    <!-- Dropdown for amount selection -->
+                    <div class="dropdown-container">
+                        <button class="dropdown-toggle" id="amountDropdown">
+                            <span class="selected-amount" id="selectedAmount">Select Amount</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                        
+                        <div class="dropdown-menu" id="amountDropdownMenu">
+                            <!-- Amount options populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <button class="create-voucher-btn" id="createVoucherBtn">
+                    <i class="fas fa-gift"></i> Create Voucher
+                </button>
+            </div>
+
+            <!-- Redeem Voucher Card -->
+            <div class="voucher-card">
+                <div class="corner-bottom"></div>
+                <h2 class="card-title">
+                    <i class="fas fa-ticket-alt"></i>
+                    Redeem Voucher
+                </h2>
+
+                <div class="voucher-code-group">
+                    <label class="voucher-code-label">Enter Voucher Code</label>
+                    <input type="text" class="voucher-code-input" id="voucherCode" 
+                           placeholder="XXXXX-XXXXX-XXXXX" maxlength="17">
+                </div>
+
+                <button class="redeem-voucher-btn" id="redeemVoucherBtn" disabled>
+                    <i class="fas fa-check-circle"></i> Redeem Voucher
+                </button>
+            </div>
+        </div>
+
+        <!-- Voucher History Section -->
+        <section class="history-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i>
+                    Voucher History
+                </h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All Vouchers</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="redeemed">Redeemed</button>
+                </div>
+            </div>
+
+            <div class="voucher-history">
+                <div class="table-responsive">
+                    <table class="voucher-table">
+                        <thead>
+                            <tr>
+                                <th>Voucher Code</th>
+                                <th>Created Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>User ID</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="voucherHistoryBody">
+                            <!-- Voucher history populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-gift empty-icon"></i>
+                    <h3>No Vouchers Created Yet</h3>
+                    <p>Create your first voucher to see it appear here</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
